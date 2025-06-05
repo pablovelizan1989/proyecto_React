@@ -1,0 +1,11 @@
+    .navbar {
+    background-color: #1db954;
+    padding: 1rem;
+    color: white;
+    text-align: center;
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.8rem;
+}
