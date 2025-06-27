@@ -21,48 +21,55 @@ export const songs: Song[] = [
     title: "Bohemian Rhapsody",
     artist: "Queen",
     duration: "5:55",
-    image: queenImage
+    image: queenImage,
+    audio :'/src/audio/Queen – Bohemian Rhapsody (Official Video Remastered).mp3'
     },
     {
     id: "2",
     title: "Imagine",
     artist: "John Lennon",
     duration: "3:07",
-    image: johnLennonImage
+    image: johnLennonImage,
+    audio: '/src/audio/John Lennon - Imagine [Letra en español].mp3',
     },
     {
     id: "3",
     title: "Billie Jean",
     artist: "Michael Jackson",
     duration: "4:54",
-    image: michaelJacksonImage
+    image: michaelJacksonImage,
+    audio: '/src/audio/Michael Jackson - Billie Jean (Official Video).mp3',
     },
     {
     id: "4",
     title: "Shape of You",
     artist: "Ed Sheeran",
     duration: "3:53",
-    image: edSheeranImage
+    image: edSheeranImage,
+    audio: '/src/audio/Ed Sheeran - Shape of You (Official Music Video).mp3',
     },
     {
     id: "5",
     title: "Smells Like Teen",
     artist: "Nirvana",
     duration: "5:01",
-    image: nirvanaImage
+    image: nirvanaImage,
+    audio: '/src/audio/Nirvana - Smells Like Teen Spirit (Official Music Video).mp3',
     },
     {
     id: "6",
     title: "Rolling in the Deep",
     artist: "Adele",
     duration: "3:48",
-    image:  adeleImage
+    image:  adeleImage,
+    audio: '/src/audio/Adele - Rolling in the Deep (Official Music Video).mp3',
     },
     {
     id: "7",
     title: "Hips Don't Lie",
     artist: "Shakira",
     duration: "3:38",
-    image:  shakiraImage
+    image:  shakiraImage,
+    audio: '/src/audio/Shakira - Hips Don t Lie (Official 4K Video) ft. Wyclef Jean.mp3',
     }
 ];
