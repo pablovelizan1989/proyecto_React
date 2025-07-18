@@ -34,3 +34,13 @@
   color: #ccc;
   margin: 0.3rem 0;
 }
+.favorite {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: gold;
+}

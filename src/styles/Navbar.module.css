@@ -1,14 +1,82 @@
 .navbar {
-  background-color: #1db954;
-  color: white;
+  background-color: #333;
   padding: 1rem;
-  font-size: 1.5rem;
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navList li {
+  position: relative;
+}
+
+.navList li a {
+  color: rgb(113, 118, 111);
+  text-decoration: none;
   font-weight: bold;
-  text-align: center;
+  font-size: 1rem;
+}
+
+.navList li a:hover {
+  text-decoration: underline;
+}
+
+.dropdownToggle {
+  background: none;
+  border: none;
+  color: rgb(113, 118, 111);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
 
-.logo {
-    margin: 0;
-    font-size: 1.8rem;
+.dropdownMenu {
+  position: absolute;
+  top: 2rem;
+  left: 0;
+  background-color: rgb(255, 255, 255);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  list-style: none;
+  padding: 0.5rem 0;
+  margin: 0;
+  min-width: 150px;
+  z-index: 1000;
+}
+
+.dropdownMenu li {
+  padding: 0;
+}
+
+.dropdownItem {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #000;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.dropdownItem:hover {
+  background-color: #f0f0f0;
+}
+.dropdownWrapper {
+  position: relative;
+}
+.searchWrapper {
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.searchWrapper input {
+  width: 90%;
+  max-width: 600px;
 }
