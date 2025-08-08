@@ -9,6 +9,8 @@ import CancionesPorCategoria from './pages/CancionesPorCategoria'
 import Favoritos from './pages/Favoritos'
 import NotFound from './pages/NotFound'
 import Player from './components/Player'
+import NuevaCancion from './pages/NuevaCancion'
+import DetalleAlbum from './pages/DetalleAlbum'
 
 function App() {
   return (
@@ -20,8 +22,10 @@ function App() {
             <Routes>
               <Route path="/" element={<ListaCanciones />} />
               <Route path="/favoritos" element={<Favoritos />} />
-              <Route path="/song/:id" element={<DetalleCancion />} />
               <Route path="/category/:nombre" element={<CancionesPorCategoria />} />
+              <Route path="/canciones/nueva" element={<NuevaCancion />} />
+              <Route path="/album/:id" element={<DetalleAlbum />} />
+              <Route path="/cancion/:id" element={<DetalleCancion />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Container>

@@ -1,56 +1,72 @@
-import { Link, useLocation } from 'react-router-dom'
-import styles from '../styles/Navbar.module.css'
-import { songs } from '../data/songs'
-import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
 import SearchBar from './SearchBar'
-import { useSearch } from '../context/SearchContext'
+import { useCategorias } from '../hooks/useCategorias'
+import styles from '../styles/Navbar.module.css'
 
-const categorias = [...new Set(songs.map((s) => s.category))].filter(Boolean)
-
-function Navbar() {
-  const [open, setOpen] = useState(false)
-  const { search, setSearch } = useSearch()
-  const location = useLocation()
+const Navbar = () => {
+  const { data: categorias = [] } = useCategorias()
 
   return (
-    <nav className={styles.navbar}>
-      <ul className={styles.navList}>
-        <li className={styles.logo}>
-          <img src="/spotify-icon.png" alt="Spotify" style={{ height: '24px', marginRight: '0.5rem' }} />
-          <span style={{ fontFamily: 'Arial Black', fontSize: '1.4rem' }}>Spotify</span>
-        </li>
-        <li><Link to="/">Explorar</Link></li>
-        <li><Link to="/favoritos">Favoritos</Link></li>
-        <li className={styles.dropdownWrapper}>
-          <button
-            onClick={() => setOpen((prev) => !prev)}
-            className={styles.dropdownToggle}
+    <header className={styles.header}>
+      <nav className={styles.navbar}>
+        <NavLink to="/" className={styles.navbarLogo}>
+          <img
+            src="/src/assets/spotify-icon.png"
+            alt="Spotify Logo"
+            style={{ height: '32px', marginRight: '10px' }}
+          />
+          <span>Spotify</span>
+        </NavLink>
+
+        <div className={styles.navLinks}>
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              isActive ? styles.navLinkActive : styles.navLink
+            }
           >
-            Categorías ⏷
-          </button>
-          {open && (
-            <ul className={styles.dropdownMenu}>
-              {categorias.map((cat) => (
-                <li key={cat}>
-                  <Link
-                    to={`/category/${cat}`}
-                    className={styles.dropdownItem}
-                    onClick={() => setOpen(false)}
-                  >
-                    {cat}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      </ul>
-      <div className={styles.searchWrapper}>
-        <SearchBar value={search} onChange={(e) => setSearch(e.target.value)} />
+            Inicio
+          </NavLink>
+          <NavLink
+            to="/favoritos"
+            className={({ isActive }) =>
+              isActive ? styles.navLinkActive : styles.navLink
+            }
+          >
+            Favoritos
+          </NavLink>
+          <NavLink
+            to="/canciones/nueva"
+            className={({ isActive }) =>
+              isActive ? styles.navLinkActive : styles.navLink
+            }
+          >
+            Nueva canción
+          </NavLink>
+        </div>
+      </nav>
+
+      <div className={styles.searchBarWrapper}>
+        <SearchBar />
       </div>
-    </nav>
+
+      {categorias.length > 0 && (
+        <div className={styles.categorias}>
+          {categorias.map((categoria) => (
+            <NavLink
+              key={categoria}
+              to={`/category/${categoria}`}
+              className={({ isActive }) =>
+                isActive ? styles.navLinkActive : styles.navLink
+              }
+            >
+              {categoria}
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </header>
   )
 }
 
 export default Navbar
-

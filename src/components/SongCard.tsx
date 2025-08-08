@@ -1,7 +1,7 @@
 import styles from '../styles/SongCard.module.css'
 import { type Song } from '../data/songs'
 import { usePlayer } from '../context/Playercontext'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 
 type SongCardProps = {
   song: Song
@@ -15,7 +15,7 @@ const SongCard: React.FC<SongCardProps> = ({ song }) => {
 
   const handleClick = () => {
     dispatch({ type: 'SET_SONG', payload: song })
-    navigate(`/song/${song.id}`)
+    navigate(`/song/${song.id}`) // O mantené esto si lo usás en otro lugar
   }
 
   const toggleFavorite = (e: React.MouseEvent) => {
@@ -34,6 +34,13 @@ const SongCard: React.FC<SongCardProps> = ({ song }) => {
       <button className={styles.favorite} onClick={toggleFavorite}>
         {isFavorite ? '⭐' : '☆'}
       </button>
+
+      {/* 👇 Mover el link afuera del área clickeable principal */}
+      <div onClick={(e) => e.stopPropagation()}>
+        <Link to={`/cancion/${song.id}`} className={styles.link}>
+          Ver detalles
+        </Link>
+      </div>
     </div>
   )
 }
